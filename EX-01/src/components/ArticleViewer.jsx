@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 export default function ArticlePage() {
   const { id } = useParams();
@@ -9,7 +10,20 @@ export default function ArticlePage() {
 
   useEffect(() => {
     // Function to fetch article by ID
-  }, []);
+    const fetchArticle = async () => {
+      try {
+      const res = await axios.get(`http://localhost:5000/articles/${id}`);
+      console.log(res.data);
+      setArticle(res.data);
+      } catch {
+        setError('Not Found!');
+      } finally {
+      setLoading(false);
+      }
+    };
+
+    fetchArticle();
+  }, [id]);
 
   if (loading) return <div>Loading article...</div>;
   if (error) return <div>Error: {error}</div>;
